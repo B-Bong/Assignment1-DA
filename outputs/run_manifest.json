@@ -1,0 +1,35 @@
+{
+  "food_source": {
+    "filename": "API_SN.ITK.MSFI.ZS_DS2_en_csv_v2_2046.zip",
+    "sha256": "6fc299e47d2de261fa79ae34adbad1abd95916f9e59ce58538ebb341b02bfde3"
+  },
+  "gdp_source": {
+    "filename": "API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_260391.zip",
+    "sha256": "6c18f4f2e5599a1961fbfe70242f1771644da5690a90bc2622171cd92318d57a"
+  },
+  "food_year_label": 2024,
+  "assumed_food_period": "2023-2025",
+  "gdp_years": [
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "geography": "World Bank countries/economies with nonempty Region; aggregate/unclassified excluded",
+  "n_input_rows": 266,
+  "n_economies": 217,
+  "n_primary": 130,
+  "rho": -0.7952208692829792,
+  "permutation_p": 5e-05,
+  "bootstrap_95ci": [
+    -0.8463995543137505,
+    -0.7204786096424296
+  ],
+  "seed": 4033,
+  "permutations": 19999,
+  "bootstrap_resamples": 3000,
+  "python": "3.14.8",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+}

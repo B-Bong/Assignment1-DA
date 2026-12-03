@@ -1,0 +1,267 @@
+Country Code,Country Name,Region,IncomeGroup,included_geography,geography_decision
+ABW,Aruba,Latin America & Caribbean,High income,True,country/economy
+AFE,Africa Eastern and Southern,,,False,aggregate or unclassified: excluded
+AFG,Afghanistan,Middle East & North Africa,Low income,True,country/economy
+AFW,Africa Western and Central,,,False,aggregate or unclassified: excluded
+AGO,Angola,Sub-Saharan Africa,Lower middle income,True,country/economy
+ALB,Albania,Europe & Central Asia,Upper middle income,True,country/economy
+AND,Andorra,Europe & Central Asia,High income,True,country/economy
+ARB,Arab World,,,False,aggregate or unclassified: excluded
+ARE,United Arab Emirates,Middle East & North Africa,High income,True,country/economy
+ARG,Argentina,Latin America & Caribbean,Upper middle income,True,country/economy
+ARM,Armenia,Europe & Central Asia,Upper middle income,True,country/economy
+ASM,American Samoa,East Asia & Pacific,High income,True,country/economy
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,True,country/economy
+AUS,Australia,East Asia & Pacific,High income,True,country/economy
+AUT,Austria,Europe & Central Asia,High income,True,country/economy
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,True,country/economy
+BDI,Burundi,Sub-Saharan Africa,Low income,True,country/economy
+BEL,Belgium,Europe & Central Asia,High income,True,country/economy
+BEN,Benin,Sub-Saharan Africa,Lower middle income,True,country/economy
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,True,country/economy
+BGD,Bangladesh,South Asia,Lower middle income,True,country/economy
+BGR,Bulgaria,Europe & Central Asia,High income,True,country/economy
+BHR,Bahrain,Middle East & North Africa,High income,True,country/economy
+BHS,"Bahamas, The",Latin America & Caribbean,High income,True,country/economy
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,True,country/economy
+BLR,Belarus,Europe & Central Asia,Upper middle income,True,country/economy
+BLZ,Belize,Latin America & Caribbean,Upper middle income,True,country/economy
+BMU,Bermuda,North America,High income,True,country/economy
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,True,country/economy
+BRA,Brazil,Latin America & Caribbean,Upper middle income,True,country/economy
+BRB,Barbados,Latin America & Caribbean,High income,True,country/economy
+BRN,Brunei Darussalam,East Asia & Pacific,High income,True,country/economy
+BTN,Bhutan,South Asia,Lower middle income,True,country/economy
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,True,country/economy
+CAF,Central African Republic,Sub-Saharan Africa,Low income,True,country/economy
+CAN,Canada,North America,High income,True,country/economy
+CEB,Central Europe and the Baltics,,,False,aggregate or unclassified: excluded
+CHE,Switzerland,Europe & Central Asia,High income,True,country/economy
+CHI,Channel Islands,Europe & Central Asia,High income,True,country/economy
+CHL,Chile,Latin America & Caribbean,High income,True,country/economy
+CHN,China,East Asia & Pacific,Upper middle income,True,country/economy
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,True,country/economy
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,True,country/economy
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,True,country/economy
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,True,country/economy
+COL,Colombia,Latin America & Caribbean,Upper middle income,True,country/economy
+COM,Comoros,Sub-Saharan Africa,Lower middle income,True,country/economy
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,True,country/economy
+CRI,Costa Rica,Latin America & Caribbean,High income,True,country/economy
+CSS,Caribbean small states,,,False,aggregate or unclassified: excluded
+CUB,Cuba,Latin America & Caribbean,Upper middle income,True,country/economy
+CUW,Curacao,Latin America & Caribbean,High income,True,country/economy
+CYM,Cayman Islands,Latin America & Caribbean,High income,True,country/economy
+CYP,Cyprus,Europe & Central Asia,High income,True,country/economy
+CZE,Czechia,Europe & Central Asia,High income,True,country/economy
+DEU,Germany,Europe & Central Asia,High income,True,country/economy
+DJI,Djibouti,Middle East & North Africa,Lower middle income,True,country/economy
+DMA,Dominica,Latin America & Caribbean,Upper middle income,True,country/economy
+DNK,Denmark,Europe & Central Asia,High income,True,country/economy
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,True,country/economy
+DZA,Algeria,Middle East & North Africa,Upper middle income,True,country/economy
+EAP,East Asia & Pacific (excluding high income),,,False,aggregate or unclassified: excluded
+EAR,Early-demographic dividend,,,False,aggregate or unclassified: excluded
+EAS,East Asia & Pacific,,,False,aggregate or unclassified: excluded
+ECA,Europe & Central Asia (excluding high income),,,False,aggregate or unclassified: excluded
+ECS,Europe & Central Asia,,,False,aggregate or unclassified: excluded
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,True,country/economy
+EGY,"Egypt, Arab Rep.",Middle East & North Africa,Lower middle income,True,country/economy
+EMU,Euro area,,,False,aggregate or unclassified: excluded
+ERI,Eritrea,Sub-Saharan Africa,Low income,True,country/economy
+ESP,Spain,Europe & Central Asia,High income,True,country/economy
+EST,Estonia,Europe & Central Asia,High income,True,country/economy
+ETH,Ethiopia,Sub-Saharan Africa,Low income,True,country/economy
+EUU,European Union,,,False,aggregate or unclassified: excluded
+FCV,"Fragility, Conflict, and Violence (FCV) situations",,,False,aggregate or unclassified: excluded
+FIN,Finland,Europe & Central Asia,High income,True,country/economy
+FJI,Fiji,East Asia & Pacific,Upper middle income,True,country/economy
+FRA,France,Europe & Central Asia,High income,True,country/economy
+FRO,Faroe Islands,Europe & Central Asia,High income,True,country/economy
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Upper middle income,True,country/economy
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,True,country/economy
+GBR,United Kingdom,Europe & Central Asia,High income,True,country/economy
+GEO,Georgia,Europe & Central Asia,Upper middle income,True,country/economy
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,True,country/economy
+GIB,Gibraltar,Europe & Central Asia,High income,True,country/economy
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,True,country/economy
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,True,country/economy
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,True,country/economy
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,True,country/economy
+GRC,Greece,Europe & Central Asia,High income,True,country/economy
+GRD,Grenada,Latin America & Caribbean,Upper middle income,True,country/economy
+GRL,Greenland,Europe & Central Asia,High income,True,country/economy
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,True,country/economy
+GUM,Guam,East Asia & Pacific,High income,True,country/economy
+GUY,Guyana,Latin America & Caribbean,High income,True,country/economy
+HIC,High income,,,False,aggregate or unclassified: excluded
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,True,country/economy
+HND,Honduras,Latin America & Caribbean,Lower middle income,True,country/economy
+HPC,Heavily indebted poor countries (HIPC),,,False,aggregate or unclassified: excluded
+HRV,Croatia,Europe & Central Asia,High income,True,country/economy
+HTI,Haiti,Latin America & Caribbean,Lower middle income,True,country/economy
+HUN,Hungary,Europe & Central Asia,High income,True,country/economy
+IBD,IBRD only,,,False,aggregate or unclassified: excluded
+IBT,IDA & IBRD total,,,False,aggregate or unclassified: excluded
+IDA,IDA total,,,False,aggregate or unclassified: excluded
+IDB,IDA blend,,,False,aggregate or unclassified: excluded
+IDN,Indonesia,East Asia & Pacific,Upper middle income,True,country/economy
+IDX,IDA only,,,False,aggregate or unclassified: excluded
+IMN,Isle of Man,Europe & Central Asia,High income,True,country/economy
+IND,India,South Asia,Lower middle income,True,country/economy
+INX,Not classified,,,False,aggregate or unclassified: excluded
+IRL,Ireland,Europe & Central Asia,High income,True,country/economy
+IRN,"Iran, Islamic Rep.",Middle East & North Africa,Upper middle income,True,country/economy
+IRQ,Iraq,Middle East & North Africa,Upper middle income,True,country/economy
+ISL,Iceland,Europe & Central Asia,High income,True,country/economy
+ISR,Israel,Middle East & North Africa,High income,True,country/economy
+ITA,Italy,Europe & Central Asia,High income,True,country/economy
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,True,country/economy
+JOR,Jordan,Middle East & North Africa,Upper middle income,True,country/economy
+JPN,Japan,East Asia & Pacific,High income,True,country/economy
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,True,country/economy
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,True,country/economy
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,True,country/economy
+KHM,Cambodia,East Asia & Pacific,Lower middle income,True,country/economy
+KIR,Kiribati,East Asia & Pacific,Lower middle income,True,country/economy
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,True,country/economy
+KOR,"Korea, Rep.",East Asia & Pacific,High income,True,country/economy
+KWT,Kuwait,Middle East & North Africa,High income,True,country/economy
+LAC,Latin America & Caribbean (excluding high income),,,False,aggregate or unclassified: excluded
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,True,country/economy
+LBN,Lebanon,Middle East & North Africa,Lower middle income,True,country/economy
+LBR,Liberia,Sub-Saharan Africa,Low income,True,country/economy
+LBY,Libya,Middle East & North Africa,Upper middle income,True,country/economy
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,True,country/economy
+LCN,Latin America & Caribbean,,,False,aggregate or unclassified: excluded
+LDC,Least developed countries: UN classification,,,False,aggregate or unclassified: excluded
+LIC,Low income,,,False,aggregate or unclassified: excluded
+LIE,Liechtenstein,Europe & Central Asia,High income,True,country/economy
+LKA,Sri Lanka,South Asia,Upper middle income,True,country/economy
+LMC,Lower middle income,,,False,aggregate or unclassified: excluded
+LMY,Low & middle income,,,False,aggregate or unclassified: excluded
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,True,country/economy
+LTE,Late-demographic dividend,,,False,aggregate or unclassified: excluded
+LTU,Lithuania,Europe & Central Asia,High income,True,country/economy
+LUX,Luxembourg,Europe & Central Asia,High income,True,country/economy
+LVA,Latvia,Europe & Central Asia,High income,True,country/economy
+MAC,"Macao SAR, China",East Asia & Pacific,High income,True,country/economy
+MAF,St. Martin (French part),Latin America & Caribbean,High income,True,country/economy
+MAR,Morocco,Middle East & North Africa,Lower middle income,True,country/economy
+MCO,Monaco,Europe & Central Asia,High income,True,country/economy
+MDA,Moldova,Europe & Central Asia,Upper middle income,True,country/economy
+MDG,Madagascar,Sub-Saharan Africa,Low income,True,country/economy
+MDV,Maldives,South Asia,Upper middle income,True,country/economy
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",,,False,aggregate or unclassified: excluded
+MEX,Mexico,Latin America & Caribbean,Upper middle income,True,country/economy
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,True,country/economy
+MIC,Middle income,,,False,aggregate or unclassified: excluded
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,True,country/economy
+MLI,Mali,Sub-Saharan Africa,Low income,True,country/economy
+MLT,Malta,Middle East & North Africa,High income,True,country/economy
+MMR,Myanmar,East Asia & Pacific,Lower middle income,True,country/economy
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",,,False,aggregate or unclassified: excluded
+MNE,Montenegro,Europe & Central Asia,Upper middle income,True,country/economy
+MNG,Mongolia,East Asia & Pacific,Upper middle income,True,country/economy
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,True,country/economy
+MOZ,Mozambique,Sub-Saharan Africa,Low income,True,country/economy
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,True,country/economy
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,True,country/economy
+MWI,Malawi,Sub-Saharan Africa,Low income,True,country/economy
+MYS,Malaysia,East Asia & Pacific,Upper middle income,True,country/economy
+NAC,North America,,,False,aggregate or unclassified: excluded
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,True,country/economy
+NCL,New Caledonia,East Asia & Pacific,High income,True,country/economy
+NER,Niger,Sub-Saharan Africa,Low income,True,country/economy
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,True,country/economy
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,True,country/economy
+NLD,Netherlands,Europe & Central Asia,High income,True,country/economy
+NOR,Norway,Europe & Central Asia,High income,True,country/economy
+NPL,Nepal,South Asia,Lower middle income,True,country/economy
+NRU,Naoero,East Asia & Pacific,High income,True,country/economy
+NZL,New Zealand,East Asia & Pacific,High income,True,country/economy
+OED,OECD members,,,False,aggregate or unclassified: excluded
+OMN,Oman,Middle East & North Africa,High income,True,country/economy
+OSS,Other small states,,,False,aggregate or unclassified: excluded
+PAK,Pakistan,Middle East & North Africa,Lower middle income,True,country/economy
+PAN,Panama,Latin America & Caribbean,High income,True,country/economy
+PER,Peru,Latin America & Caribbean,Upper middle income,True,country/economy
+PHL,Philippines,East Asia & Pacific,Upper middle income,True,country/economy
+PLW,Palau,East Asia & Pacific,High income,True,country/economy
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,True,country/economy
+POL,Poland,Europe & Central Asia,High income,True,country/economy
+PRE,Pre-demographic dividend,,,False,aggregate or unclassified: excluded
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,True,country/economy
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,True,country/economy
+PRT,Portugal,Europe & Central Asia,High income,True,country/economy
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,True,country/economy
+PSE,West Bank and Gaza,Middle East & North Africa,Lower middle income,True,country/economy
+PSS,Pacific island small states,,,False,aggregate or unclassified: excluded
+PST,Post-demographic dividend,,,False,aggregate or unclassified: excluded
+PYF,French Polynesia,East Asia & Pacific,High income,True,country/economy
+QAT,Qatar,Middle East & North Africa,High income,True,country/economy
+ROU,Romania,Europe & Central Asia,High income,True,country/economy
+RUS,Russian Federation,Europe & Central Asia,High income,True,country/economy
+RWA,Rwanda,Sub-Saharan Africa,Low income,True,country/economy
+SAS,South Asia,,,False,aggregate or unclassified: excluded
+SAU,Saudi Arabia,Middle East & North Africa,High income,True,country/economy
+SDN,Sudan,Sub-Saharan Africa,Low income,True,country/economy
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,True,country/economy
+SGP,Singapore,East Asia & Pacific,High income,True,country/economy
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,True,country/economy
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,True,country/economy
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,True,country/economy
+SMR,San Marino,Europe & Central Asia,High income,True,country/economy
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,True,country/economy
+SRB,Serbia,Europe & Central Asia,Upper middle income,True,country/economy
+SSA,Sub-Saharan Africa (excluding high income),,,False,aggregate or unclassified: excluded
+SSD,South Sudan,Sub-Saharan Africa,Low income,True,country/economy
+SSF,Sub-Saharan Africa,,,False,aggregate or unclassified: excluded
+SST,Small states,,,False,aggregate or unclassified: excluded
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,True,country/economy
+SUR,Suriname,Latin America & Caribbean,Upper middle income,True,country/economy
+SVK,Slovak Republic,Europe & Central Asia,High income,True,country/economy
+SVN,Slovenia,Europe & Central Asia,High income,True,country/economy
+SWE,Sweden,Europe & Central Asia,High income,True,country/economy
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,True,country/economy
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,True,country/economy
+SYC,Seychelles,Sub-Saharan Africa,High income,True,country/economy
+SYR,Syrian Arab Republic,Middle East & North Africa,Low income,True,country/economy
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,True,country/economy
+TCD,Chad,Sub-Saharan Africa,Low income,True,country/economy
+TEA,East Asia & Pacific (IDA & IBRD countries),,,False,aggregate or unclassified: excluded
+TEC,Europe & Central Asia (IDA & IBRD countries),,,False,aggregate or unclassified: excluded
+TGO,Togo,Sub-Saharan Africa,Lower middle income,True,country/economy
+THA,Thailand,East Asia & Pacific,Upper middle income,True,country/economy
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,True,country/economy
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,True,country/economy
+TLA,Latin America & the Caribbean (IDA & IBRD countries),,,False,aggregate or unclassified: excluded
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,True,country/economy
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",,,False,aggregate or unclassified: excluded
+TON,Tonga,East Asia & Pacific,Upper middle income,True,country/economy
+TSA,South Asia (IDA & IBRD),,,False,aggregate or unclassified: excluded
+TSS,Sub-Saharan Africa (IDA & IBRD countries),,,False,aggregate or unclassified: excluded
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,True,country/economy
+TUN,Tunisia,Middle East & North Africa,Lower middle income,True,country/economy
+TUR,Turkiye,Europe & Central Asia,Upper middle income,True,country/economy
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,True,country/economy
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,True,country/economy
+UGA,Uganda,Sub-Saharan Africa,Low income,True,country/economy
+UKR,Ukraine,Europe & Central Asia,Upper middle income,True,country/economy
+UMC,Upper middle income,,,False,aggregate or unclassified: excluded
+URY,Uruguay,Latin America & Caribbean,High income,True,country/economy
+USA,United States,North America,High income,True,country/economy
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,True,country/economy
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,True,country/economy
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,True,country/economy
+VGB,British Virgin Islands,Latin America & Caribbean,High income,True,country/economy
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,True,country/economy
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,True,country/economy
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,True,country/economy
+WLD,World,,,False,aggregate or unclassified: excluded
+WSM,Samoa,East Asia & Pacific,Upper middle income,True,country/economy
+XKX,Kosovo,Europe & Central Asia,Upper middle income,True,country/economy
+YEM,"Yemen, Rep.",Middle East & North Africa,Low income,True,country/economy
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,True,country/economy
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,True,country/economy
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,True,country/economy
