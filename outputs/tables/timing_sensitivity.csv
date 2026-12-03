@@ -1,4 +1,9 @@
-comparison,n,rho
-Centered GDP: primary,130,-0.7952208692829792
-Same-year GDP: identical primary sample,130,-0.795950111485978
-Same-year GDP: all available pairs,133,-0.8039212189282373
+specification,n,spearman_rho,pearson_log10_r
+Primary: 2024 food (2023-2025) vs 2023-2025 mean GDP,130,-0.7952208692829792,-0.8049963410293047
+Same-year 2024 GDP (identical primary sample),130,-0.795950111485978,-0.8049451148691745
+"Same-year 2024 GDP (all complete pairs: +AFG, ARE, LBN)",133,-0.8039212189282373,-0.812376058427906
+Trailing 2022-2024 mean GDP vs 2024 food (no 2025 GDP),133,-0.8020108555247022,-0.8097177895325673
+"Exclude high-influence points (Cooks D > 4/n, 8 omitted)",122,-0.7962764081000614,-0.8211438878672703
+Historical centered: 2023 food (2022-2024) vs 2022-2024 mean GDP,133,-0.8346696086585291,-0.8278510944900475
+Historical centered: 2022 food (2021-2023) vs 2021-2023 mean GDP,146,-0.8281357701246984,-0.8198414827944721
+Historical centered: 2021 food (2020-2022) vs 2020-2022 mean GDP,144,-0.8390713246508108,-0.8209768562244413

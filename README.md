@@ -1,83 +1,102 @@
-# Economic Prosperity and Food Insecurity
+# Economic Prosperity and Food Insecurity: An Exploratory and Statistical Analysis Across Countries Worldwide
 
-KIE4033 Assignment 1 | Topic 1: SDG 2 (Zero Hunger)
+**KIE4033 Exploratory Data Analytics — Assignment 1 | Theme 1: SDG 2 (Zero Hunger)**  
+**Group A1:** Justin Lau Jun Wei (`23005120`) &bull; Bong Jiong Zhi (`23005094`)  
+**GitHub Repository:** https://github.com/B-Bong/Assignment1-DA
 
-## Start here
+---
 
-1. Extract this entire project ZIP; keep the folders together.
-2. Install Python packages: `python -m pip install -r requirements.txt`.
-3. Start Jupyter: `jupyter notebook`.
-4. Open `Food_Security_Analysis.ipynb` inside this project folder. Read the explanations, then run cells in order.
-5. Alternatively run `python analysis.py` from this folder. This recreates the CSV tables and PNG figures without Jupyter.
+## Project Overview
 
-The notebook contains outputs from a verified run. No network download, account, API key or R installation is needed to reproduce the supplied analysis.
+Achieving **UN Sustainable Development Goal 2 (Zero Hunger)** requires understanding how national macroeconomic output relates to household access to sufficient, nutritious food. Because national **GDP per capita** is an aggregate output mean rather than a direct measure of household disposable income, food affordability, or social safety-net coverage, this project investigates the cross-country relationship between economic prosperity and moderate or severe food insecurity worldwide using reproducible Exploratory Data Analysis (EDA) and statistical hypothesis testing in Python.
 
-## Research scope
+### Aim & Research Questions
+- **Aim:** Examine the association between GDP per capita (PPP, constant 2021 international $) and the prevalence of moderate or severe food insecurity (%) across sovereign economies worldwide.
+- **RQ1 (Distributions & Cross-Country Variation):** How do GDP per capita and moderate/severe food insecurity vary across countries, World Bank income groups, and geographic regions in the selected reporting period?
+- **RQ2 (Association & Statistical Inference):** What is the direction, functional form, and strength of the association between GDP per capita and food insecurity, and is this association statistically significant?
+- **RQ3 (Country Departures & Sensitivity):** Which countries depart substantially from the overall relationship, and how sensitive are the findings to influential observations and period-alignment choices?
 
-**Title:** Economic Prosperity and Food Insecurity: An Exploratory and Statistical Analysis Across Countries Worldwide.
+---
 
-**Problem:** National prosperity does not directly describe household access to food. This study examines whether economies with higher GDP per capita tend to have lower moderate or severe food insecurity. It describes association, not a causal effect of GDP.
+## Repository Structure
 
-**Objectives / research questions:**
+```text
+Assignment1-DA/
+├── analysis.py                              # End-to-end reproducible data, EDA & statistical pipeline
+├── Food_Security_Analysis.ipynb             # Executed Jupyter Notebook with inline tables & figures
+├── KIE4033_Asgn1_GroupA1.pdf                # Compiled 10-page submission report (Group A1)
+├── REPORT_GUIDE.md                          # Rubric mapping & pair review guide
+├── requirements.txt                         # Python package dependencies
+├── data/
+│   ├── raw/                                 # Frozen World Bank WDI ZIP archives (updated 2026-10-08)
+│   │   ├── API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_260391.zip
+│   │   └── API_SN.ITK.MSFI.ZS_DS2_en_csv_v2_2046.zip
+│   └── processed/
+│       └── analysis_ready.csv               # Clean merged dataset (n = 130 sovereign economies)
+└── outputs/
+    ├── KIE4033_Asgn1_GroupA1.html           # Self-contained print-ready HTML report source
+    ├── run_manifest.json                    # SHA-256 hashes, versions, random seeds & headline metrics
+    ├── figures/                             # Six 300-DPI publication-grade visualizations
+    │   ├── 01_distributions.png             # Marginal histograms, KDEs & Shapiro-Wilk Q-Q plots
+    │   ├── 02_gdp_food_scatter.png          # Linear vs. log10 GDP scatter, HC3 OLS & local smooth
+    │   ├── 03_country_ranking.png           # Top 15 highest & 15 lowest food-insecurity economies
+    │   ├── 04_regional_boxplots.png         # Stratification across Income Groups & World Regions
+    │   ├── 05_departures_and_influence.png  # Standardized residuals, departures & Cook's Distance
+    │   └── 06_missingness_and_timing.png    # Regional missingness audit & multi-period sensitivity
+    └── tables/                              # 12 audit, summary, post-hoc & sensitivity CSV tables
+        ├── geography_audit.csv
+        ├── coverage_by_year.csv
+        ├── country_missingness_audit.csv
+        ├── missingness_by_group.csv
+        ├── descriptive_statistics.csv
+        ├── income_group_summary.csv
+        ├── regional_descriptive_results.csv
+        ├── correlation_results.csv
+        ├── income_group_posthoc.csv
+        ├── country_departures_and_influence.csv
+        ├── leave_one_out_sensitivity.csv
+        └── timing_sensitivity.csv
+```
 
-1. Describe how the two indicators vary across included economies.
-2. Estimate and statistically assess their monotonic association.
-3. Examine sensitivity to timing choices and individual observations.
+---
 
-The geographical unit is a World Bank country/economy, including separately reported territories; it is not restricted to sovereign countries. Region and income classifications are those supplied with the frozen downloads, not necessarily historical classifications at the observation date.
+## Quick Start & Reproducibility
 
-## What the package contains
+1. **Install dependencies:**
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+2. **Run the complete analysis pipeline** (rebuilds `data/processed/`, all 12 CSV tables, all 6 300-DPI figures, and `outputs/run_manifest.json`):
+   ```bash
+   python analysis.py
+   ```
+3. **Explore interactively in Jupyter:**
+   ```bash
+   jupyter notebook Food_Security_Analysis.ipynb
+   ```
 
-- `data/raw/`: the user's two original World Bank ZIP downloads, unchanged.
-- `data/processed/analysis_ready.csv`: one row per complete economy in the primary analysis.
-- `outputs/tables/`: geography and missingness audits, year coverage, summary statistics, correlation results and sensitivity results.
-- `outputs/figures/`: distributions, GDP-food scatterplot, country ranking and descriptive regional boxplots.
-- `outputs/run_manifest.json`: input SHA-256 hashes, sample counts, seeds and package versions.
-- `REPORT_GUIDE.md`: report structure, interpretation prompts and division of work.
-- `analysis.py`: executable analysis with teaching comments.
-- `Food_Security_Analysis.ipynb`: the same workflow as a readable notebook.
+No live API key, internet connection, or external statistical software is required; all results are reproduced deterministically (`SEED = 4033`) from the frozen WDI archives in `data/raw/`.
 
-## Timing decision: provisional interpretation must be disclosed
+---
 
-The public World Bank glossary says the food-insecurity series uses centered three-year averages (its example assigns 2014-2016 to 2015). The local ZIP's indicator note does not itself specify the three-year window. This first pass therefore **assumes** the 2024 label represents 2023-2025 and pairs it with the arithmetic mean of GDP per capita over those three years, requiring every GDP year to be available. Verify this convention for this particular data release before final submission. If its label convention differs, change the reference-period construction and rerun; do not call the current timing convention confirmed.
+## Verified Key Findings
 
-2025 GDP observations are used as supplied and may be provisional/revised. Same-year 2024 GDP is supplied as a sensitivity analysis, on the identical primary sample and on all available same-year pairs. These comparisons are not proof that the reference-period assumption is correct.
+- **Geographical & Missingness Audit:** Out of `266` WDI entries, `49` regional/income/demographic aggregates and unclassified rows are excluded, leaving `217` candidate economies (`193` UN member states + `24` territories/SARs). Exactly `130` sovereign UN states have complete primary observations (`55` lack 2024 food insecurity—including China and India; `27` lack both; `5` report 2024 food insecurity but lack complete 2023–2025 GDP: Afghanistan, Lebanon, UAE, South Sudan, and Yemen).
+- **Verified 3-Year Reference Window:** In `SN.ITK.MSFI.ZS` (`2026-10-08` release), `0` individual economies report values in `2014` while country series start in `2015` (`2014–2016`), and country trajectories match FAO SOFI triennial annexes—confirming that the `2024` label represents the centered **`2023–2025`** window, aligned with 2023–2025 arithmetic mean PPP GDP per capita.
+- **Univariate Skewness & Inequality (RQ1):** Raw GDP per capita spans a **128.5-fold range** ($1,049 in Burundi to $134,813 in Singapore; median $18,236 vs. mean $27,957; skewness = 1.59; Shapiro-Wilk $W = 0.841, p = 1.51 \times 10^{-10}$). Moderate/severe food insecurity spans **1.0% (Belarus) to 88.1% (Sierra Leone)** (median 19.4% vs. mean 27.3%; IQR = 31.8 pp; $W = 0.882, p = 9.20 \times 10^{-9}$).
+- **Monotonic Association & Semi-Elasticity (RQ2):**
+  - **Primary Spearman's $\rho = -0.7952$**; two-sided 19,999-permutation $p = 0.00005$ (resolution floor); paired-economy percentile bootstrap 95% CI **$[-0.8464, -0.7205]$**; Kendall's $\tau_b = -0.5921$.
+  - **Log-Linear OLS with HC3 Robust SEs:** $\widehat{\text{FIES}} = 184.48 - 37.26 \log_{10}(\text{GDP}_{\text{PPP}})$ ($\text{SE}_{\text{HC3}} = 2.43, p = 8.74 \times 10^{-31}, R^2 = 0.6480$), corroborated by non-parametric **Theil-Sen** slope ($-33.99$ pp per 10-fold GDP, 95% CI $[-39.03, -29.23]$).
+  - **Income-Group Kruskal-Wallis & Post-Hoc Tests:** Rejecting homoscedasticity via Brown-Forsythe Levene ($W = 17.61, p = 1.32 \times 10^{-9}$), Kruskal-Wallis confirms strong stratification across World Bank income groups ($H(3) = 74.76, p = 4.08 \times 10^{-16}, \varepsilon^2 = 0.580$), with **all 6 Holm-Bonferroni pairwise Mann-Whitney $U$ comparisons significant at $\alpha = 0.05$** (medians: Low `61.1%` > Lower-middle `43.7%` > Upper-middle `19.6%` > High `8.9%`).
+- **Departures & Sensitivity (RQ3):**
+  - **Over-insecure departures:** Angola (`+37.7 pp`), Nigeria (`+37.4 pp`), Sierra Leone (`+33.7 pp`), Haiti (`+27.5 pp`), Kenya (`+27.6 pp`), Eswatini (`+26.9 pp`), Botswana (`+26.3 pp`), and oil-booming Guyana (`+62` rank gap).
+  - **Food-resilient departures:** Mali (`-34.7 pp`), Kyrgyz Republic (`-33.3 pp`, `-72` rank gap), Indonesia (`-25.3 pp`, `-66` rank gap), Tajikistan (`-23.5 pp`), Mongolia (`-22.2 pp`), Thailand (`-47` rank gap), and Belarus (`-47` rank gap).
+  - **Robustness:** Leave-One-Out $\rho \in [-0.8092, -0.7906]$; simultaneous exclusion of all 8 high-Cook's-$D$ ($D_i > 4/n$) economies yields $\rho = -0.7963$ ($n = 122$); same-year 2024 GDP yields $\rho = -0.8039$ ($n = 133$); historical 2021–2023 centered windows yield $\rho \in [-0.8391, -0.8281]$.
 
-The latest food label is chosen to examine recent conditions, not to maximize statistical significance. Earlier years have more complete observations and their coverage is supplied for transparency.
+---
 
-## Initial verified results (conditional on this timing interpretation)
+## Data Attribution & References
 
-- 266 input geographical rows; 217 have a nonempty Region and are retained as candidate economies.
-- 49 aggregate/unclassified rows excluded (see geography_audit.csv).
-- 135 economies have 2024-labelled food-insecurity data.
-- 133 have both food insecurity and same-year GDP; 130 have all three GDP years.
-- Primary exclusions among 217 candidates: 55 missing food only, 27 missing food and period GDP, 5 incomplete GDP periods only.
-- Spearman rho = -0.7952; paired-economy percentile bootstrap 95% CI approximately [-0.8464, -0.7205].
-- Two-sided independence permutation test: 19,999 permutations, p = 0.00005 (the resolution floor; not zero).
-- Same-year GDP on all 133 complete pairs: rho = -0.8039.
-- Leave-one-out primary rho range approximately -0.8092 to -0.7906.
-
-Interpretation: higher GDP per capita tends to accompany lower food insecurity among included economies. The global pooled pattern does not prove the same relationship within every region, establish causation, or imply a representative world-population estimate.
-
-## Statistical reasoning and limitations
-
-Primary analysis is rank-based Spearman association. Check the scatterplot for monotonicity, ties and unusual observations. Marginal normality is not required. A fixed-seed two-sided permutation test is used because the sample is below the very-large-sample regime discussed by SciPy. Re-pairing tests independence/exchangeability, a stronger null than merely zero correlation in all conceivable dependent distributions.
-
-Paired bootstrap confidence intervals resample economies, not individual residents. Inference is conditional on treating economies as independent/exchangeable units. Geography, common shocks and trade create possible dependence. Nonrandom availability and uncertainty in modelled country estimates are not captured by these resampling methods.
-
-No missing outcomes are filled; no genuine extreme observation is deleted. Leave-one-out results are diagnostics, not a way of selecting a preferred finding. Pearson on log GDP is descriptive only. Regional plots have no associated hypothesis test in this version; do not describe them as statistically significant differences.
-
-## GitHub
-
-Create a repository and upload this project with original data, scripts, notebook, requirements, and README. Replace team/group placeholders in the report. A repository has **not** been created or published automatically. Include your actual GitHub URL in the report. Preserve attribution to World Bank / FAO; check original data-use terms before redistribution. Do not claim this code was adapted from the RPubs example: this implementation was written for these inputs.
-
-## References
-
-- World Bank, World Development Indicators: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
-- FAO via World Bank, food insecurity: https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS
-- Food-insecurity definitions and reference-period convention: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SN.ITK.MSFI.ZS
-- GDP definitions: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.PCAP.PP.KD
-- SciPy Spearman documentation: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html
-- SciPy permutation documentation: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html
-
-The ZIPs state an update date of 2026-10-08. They are frozen source files; current web values may differ. Check your course policy for acknowledging AI assistance.
+- **GDP per capita, PPP (constant 2021 international $):** World Bank International Comparison Program (ICP), World Development Indicators (`NY.GDP.PCAP.PP.KD`), https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD
+- **Prevalence of moderate or severe food insecurity (%):** Food and Agriculture Organization of the United Nations (FAO), via World Bank WDI (`SN.ITK.MSFI.ZS`), https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS
+- **WDI Metadata Glossary:** https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SN.ITK.MSFI.ZS

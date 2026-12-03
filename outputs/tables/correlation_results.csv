@@ -1,3 +1,7 @@
-analysis,n,coefficient,p_value,p_method,ci_low,ci_high
-Primary Spearman; centered GDP,130,-0.7952208692829792,5e-05,"19,999 random permutations, two-sided absolute statistic",-0.8463995543137505,-0.7204786096424296
-Exploratory Pearson; log10 GDP,130,-0.8049963410293047,,Coefficient only; no additional confirmatory test,,
+analysis,n,estimate,p_value,inference_method,ci_low,ci_high
+Primary Spearman rho (centered 2023-2025 GDP),130,-0.7952208692829792,5e-05,"19,999 random permutations (two-sided); paired bootstrap 95% CI",-0.8463995543137505,-0.7204786096424296
+Kendall rank correlation tau-b,130,-0.5921198250799989,1.8518842628976588e-23,Two-sided asymptotic normal approximation,,
+Pearson r on raw GDP per capita,130,-0.6291959262472278,1.0846318150409495e-15,Descriptive linear benchmark (violates linearity/normality),,
+Pearson r on log10(GDP per capita),130,-0.8049963410293047,8.262627069293605e-31,Log-transformed linear correlation (R^2 = 0.6480),,
+Log-linear OLS slope (pct pts per 10x GDP),130,-37.25802226994526,8.742024375947838e-31,OLS with HC3 heteroscedasticity-robust SE = 2.429,-42.06362818317242,-32.452416356718096
+Theil-Sen robust slope (pct pts per 10x GDP),130,-33.9924983330158,,Non-parametric median pairwise slope + 95% Sen CI,-39.02724611622321,-29.231777940609128

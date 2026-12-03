@@ -1,59 +1,37 @@
-# Report and teamwork guide
+# Submission & Pair Review Guide — Group A1
 
-This is an analysis package and writing guide, not a final submitted report.
+- **Course:** KIE4033 Exploratory Data Analytics — Assignment 1 (Theme 1: SDG 2 Zero Hunger)
+- **Group:** Group A1
+- **Members:** Justin Lau Jun Wei (`23005120`) & Bong Jiong Zhi (`23005094`)
+- **Compiled Report:** `KIE4033_Asgn1_GroupA1.pdf` (`outputs/KIE4033_Asgn1_GroupA1.html`)
+- **GitHub Repository:** https://github.com/B-Bong/Assignment1-DA
 
-## Approximately ten pages
+## Final Pre-Submission Checklist
 
-| Section | Suggested space | Content / evidence |
-|---|---:|---|
-| Introduction | 1 page | SDG 2 context, problem, aim and three questions |
-| Data understanding and preparation | 2 pages | Definitions, frozen source versions, candidate economy count, aggregate exclusions, missingness, period alignment and merging |
-| EDA | 2 pages | Summary table and selected labelled plots; interpret each |
-| Statistical analysis | 2 pages | Hypotheses, why Spearman, visual checks, permutation test, bootstrap CI and sensitivity |
-| Discussion | 1.5 pages | Integrate EDA and statistics, departures, geographic context, missingness and non-causal interpretation |
-| Conclusion | 0.5 page | Answer objectives directly |
-| References | 1 page | Dataset metadata and statistical-method sources |
+1. **Verify Compiled PDF (`KIE4033_Asgn1_GroupA1.pdf`):**
+   - Group A1, both student names and matric numbers (`Justin Lau Jun Wei 23005120`, `Bong Jiong Zhi 23005094`), and the GitHub repository link are stamped in the title banner on Page 1.
 
-Adjust to the lecturer's pagination rules. Report filename: KIE4033_Asgn1_GroupXY.pdf; replace XY with your assigned group. Include the real GitHub URL. Do not insert the full code into the ten-page report.
+2. **Push Changes to GitHub:**
+   - Verify your remote URL (`https://github.com/B-Bong/Assignment1-DA` is already linked in the report banner and Section 7).
+   - Commit and push `analysis.py`, `Food_Security_Analysis.ipynb`, `KIE4033_Asgn1_GroupA1.pdf`, `README.md`, `data/`, and `outputs/` so your repository matches the submitted PDF.
 
-## Tasks for two students
+## Rubric Coverage Summary (KIE4033 Assignment 1)
 
-| Task | Person 1 | Person 2 |
+| Rubric Criterion (Weight) | Section in Report | Key Evidence Included |
 |---|---|---|
-| Scope and period decision | Joint | Joint |
-| Source loading, audit and merge | Lead; explain notebook sections 1-2 | Cross-check codes and exclusions |
-| Descriptive EDA | Lead; section 3 and figure interpretation | Review scatterplot and regional context |
-| Statistical inference | Review assumptions and reproduce results | Lead; sections 4-5 |
-| Writing | Introduction, data preparation, descriptive EDA | Statistical methods/results, discussion |
-| Final integration | Joint conclusion and references | Joint code run, figure and report checks |
+| **Introduction (10%)** | Section 1 | SDG 2 Target 2.1 context, Sen's entitlement framing, Table 1 WDI indicator metadata, explicit Aim, 3 Objectives & 3 Research Questions |
+| **Data Understanding & Preparation (15%)** | Section 2 | 266 -> 217 -> 130 sovereign audit, empirical proof of 2023–2025 centered FIES window (Table 2), zero-imputation missingness audit, regional $\chi^2$ test ($p=0.0056$), $\log_{10}$ preprocessing |
+| **Exploratory Data Analysis (25%)** | Section 3 | Parametric & non-parametric stats (Table 3), marginal KDE/Q-Q diagnostics (Fig. 1), raw vs. $\log_{10}$ functional form (Fig. 2), Top/Bottom 15 extremes (Fig. 3), Income & Regional stratification (Table 4, Fig. 4) |
+| **Statistical Analysis (25%)** | Section 4 | Shapiro-Wilk & Brown-Forsythe Levene assumption checks, Spearman $\rho=-0.7952$ (permutation $p=0.00005$, bootstrap CI), HC3 log-OLS & Theil-Sen slopes (Table 5), Kruskal-Wallis $H(3)=74.76$ + **6 Holm-Bonferroni post-hoc Mann-Whitney $U$ tests** (Table 6), standardized residuals, rank-gaps, Cook's $D$ & multi-window sensitivity (Table 7, Figs. 5–6) |
+| **Discussion (15%)** | Section 5 | Integration of diminishing returns & regional attenuation, 4 structural mechanisms behind departures (enclave oil/mining GDP, Gini inequality, conflict/inflation, staple stabilization), methodological limitations |
+| **Conclusion (5%)** | Section 6 | Direct numbered answers to RQ1–RQ3 and actionable SDG 2 policy implications |
+| **Structure, Code & References (5%)** | Section 7 + Repo | Clean ~10-page typography, reproducible `analysis.py` & `Food_Security_Analysis.ipynb` (`SEED=4033`), 10 formal citations & GitHub URL |
 
-Both students should understand the whole workflow. The scripts already provide a starting implementation; reviewing the assumptions and independently explaining the results are the team's work.
+## Recommended Pair Review Division
 
-## First learning session
-
-1. Open the notebook and read the aim and hypotheses.
-2. Run the loading cell. Explain why skiprows=4 is used.
-3. Inspect geography_audit.csv: why is World excluded but Malaysia retained?
-4. Inspect country_missingness_audit.csv: distinguish missing food from incomplete GDP periods.
-5. Explain why there are 133 same-year pairs but 130 centered-period pairs.
-6. Before accepting the main dataset, verify the food indicator's year-window convention.
-
-## Interpretation prompts
-
-- Explain skewness using the original and log-GDP histograms.
-- Explain what each point and each colour in the scatterplot mean.
-- Interpret rho=-0.795 as a strong negative rank association among observed economies; do not infer a fixed percentage reduction in food insecurity per dollar of GDP.
-- State that p=0.00005 is the minimum attainable value in this random-permutation run, not an exact probability or zero.
-- Explain what the paired bootstrap CI describes and what uncertainty it omits.
-- Explain why the pooled result may reflect regional differences and why small-region estimates are unstable.
-- Discuss important omitted variables as possible explanations, not effects established by this analysis.
-- Do not claim causation, global representativeness or a population-weighted world prevalence.
-
-## Remaining work before submission
-
-- Confirm reference periods for this release; rerun if needed.
-- Agree on whether separately reported territories remain in the unit definition.
-- Independently review and explain the cleaning audit and sensitivity results.
-- Write the report in your own words using the outputs; confirm required AI acknowledgement.
-- Upload to your actual GitHub repository and insert its URL.
-- Add student names and group number; export and review the final PDF.
+| Component | Justin Lau Jun Wei (`23005120`) | Bong Jiong Zhi (`23005094`) |
+|---|---|---|
+| Data Pipeline & Audits | Lead walkthrough of Sections 1–2 (`geography_audit.csv`, `coverage_by_year.csv`) | Verify missingness counts (`country_missingness_audit.csv`) & 3-year alignment |
+| Exploratory Data Analysis | Lead univariate & income/regional comparisons (Figs. 1, 3, 4) | Lead bivariate functional form & diminishing returns (Fig. 2) |
+| Statistical Inference & Sensitivity | Review assumption checks & Kruskal-Wallis / Holm post-hoc tests | Lead Spearman permutation/bootstrap, HC3 regression & departure diagnostics (Figs. 5, 6) |
+| Final Verification | Proofread PDF formatting, citations & group details | Verify clean execution of `python analysis.py` and GitHub repository state |

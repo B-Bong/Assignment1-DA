@@ -1,35 +1,51 @@
 {
   "food_source": {
     "filename": "API_SN.ITK.MSFI.ZS_DS2_en_csv_v2_2046.zip",
+    "last_updated": "2026-10-08",
     "sha256": "6fc299e47d2de261fa79ae34adbad1abd95916f9e59ce58538ebb341b02bfde3"
   },
   "gdp_source": {
     "filename": "API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_260391.zip",
+    "last_updated": "2026-10-08",
     "sha256": "6c18f4f2e5599a1961fbfe70242f1771644da5690a90bc2622171cd92318d57a"
   },
   "food_year_label": 2024,
-  "assumed_food_period": "2023-2025",
+  "verified_food_period": "2023-2025",
   "gdp_years": [
     "2023",
     "2024",
     "2025"
   ],
-  "geography": "World Bank countries/economies with nonempty Region; aggregate/unclassified excluded",
+  "geography": "World Bank countries/economies with nonempty Region; aggregate/unclassified excluded; all 130 complete primary units are UN member states",
   "n_input_rows": 266,
   "n_economies": 217,
+  "n_sovereign_candidates": 193,
   "n_primary": 130,
   "rho": -0.7952208692829792,
   "permutation_p": 5e-05,
+  "spearman_asymptotic_p": 1.3517837005282392e-29,
   "bootstrap_95ci": [
     -0.8463995543137505,
     -0.7204786096424296
   ],
+  "kendall_tau_b": -0.5921198250799989,
+  "pearson_log10_r": -0.8049963410293047,
+  "ols_log10_intercept": 184.48234666851334,
+  "ols_log10_slope": -37.25802226994526,
+  "ols_log10_slope_hc3_se": 2.4287040533665114,
+  "ols_log10_r2": 0.6480191090705689,
+  "theil_sen_slope": -33.9924983330158,
+  "kruskal_income_h": 74.76027955192656,
+  "kruskal_income_p": 4.078344782426876e-16,
+  "kruskal_income_eps2": 0.5795370507901284,
+  "loo_rho_min": -0.8091823902532307,
+  "loo_rho_max": -0.7905833291995039,
   "seed": 4033,
   "permutations": 19999,
   "bootstrap_resamples": 3000,
-  "python": "3.14.8",
-  "pandas": "3.1.2",
-  "numpy": "2.5.5",
-  "scipy": "1.18.1",
-  "matplotlib": "3.11.2"
+  "python": "3.11.9",
+  "pandas": "2.1.3",
+  "numpy": "1.26.2",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.7"
 }

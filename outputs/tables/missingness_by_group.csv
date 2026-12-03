@@ -1,0 +1,12 @@
+category,included,incomplete GDP reference period,missing both,missing food insecurity,total_candidates,inclusion_rate_pct,grouping
+East Asia & Pacific,17,0,6,14,37,45.9,Region
+Europe & Central Asia,45,0,8,5,58,77.6,Region
+Latin America & Caribbean,21,0,10,11,42,50.0,Region
+Middle East & North Africa,9,4,1,9,23,39.1,Region
+North America,2,0,1,0,3,66.7,Region
+South Asia,3,0,0,3,6,50.0,Region
+Sub-Saharan Africa,33,1,1,13,48,68.8,Region
+Low income,13,3,3,6,25,52.0,IncomeGroup
+Lower middle income,30,1,1,15,47,63.8,IncomeGroup
+Upper middle income,40,0,1,18,59,67.8,IncomeGroup
+High income,47,1,22,16,86,54.7,IncomeGroup
