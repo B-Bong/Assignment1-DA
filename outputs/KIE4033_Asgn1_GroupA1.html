@@ -2,126 +2,292 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIE4033 Assignment 1 — Economic Prosperity and Food Insecurity</title>
 <style>
-  @page {
-    size: A4;
-    margin: 11.5mm 13mm 12mm 13mm;
-  }
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
+
   body {
-    font-family: "Georgia", "Times New Roman", serif;
-    font-size: 8.75pt;
-    line-height: 1.31;
-    color: #1c242b;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #f1f5f9;
     margin: 0;
-    padding: 0;
+    padding: 24px 16px 48px 16px;
+  }
+
+  .page-shell {
+    max-width: 1150px;
+    margin: 0 auto;
     background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.07);
+    padding: 32px 40px 44px 40px;
   }
-  h1, h2, h3, h4, .sans {
-    font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
-  }
+
+  /* Header & Abstract */
   .title-banner {
-    border-top: 3px solid #1b4f72;
-    border-bottom: 1.5px solid #1b4f72;
-    padding: 6px 0 7px 0;
-    margin-bottom: 7px;
-    background: linear-gradient(90deg, #f4f8fb 0%, #ffffff 100%);
+    border-top: 4px solid #1b4f72;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 6px;
   }
   .course-tag {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.9pt;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #1b4f72;
-    margin-bottom: 2px;
+    margin-bottom: 6px;
   }
   h1.report-title {
-    font-size: 13.8pt;
-    line-height: 1.18;
-    color: #102a43;
-    margin: 1px 0 5px 0;
+    font-size: 26px;
+    line-height: 1.25;
+    color: #0f172a;
+    margin: 0 0 10px 0;
     font-weight: 800;
   }
   .meta-row {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.9pt;
-    color: #334e68;
-    gap: 6px;
+    font-size: 13.5px;
+    color: #475569;
+    gap: 10px;
   }
   .meta-row a {
     color: #1b4f72;
     text-decoration: none;
     font-weight: 600;
   }
+  .meta-row a:hover { text-decoration: underline; }
+
   .abstract-box {
     background: #f8fafc;
-    border-left: 3.5px solid #1b4f72;
-    border-top: 1px solid #d9e2ec;
-    border-right: 1px solid #d9e2ec;
-    border-bottom: 1px solid #d9e2ec;
-    padding: 5.5px 9px;
-    margin-bottom: 8px;
-    font-size: 8.25pt;
-    line-height: 1.29;
+    border-left: 4px solid #1b4f72;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    border-radius: 6px;
+    font-size: 15px;
   }
   .abstract-box strong.label {
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #102a43;
+    color: #0f172a;
     text-transform: uppercase;
-    font-size: 7.8pt;
-    letter-spacing: 0.4px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
   }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 10;
+    padding-top: 8px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .tab-btn.active {
+    background: #1b4f72;
+    color: #ffffff;
+    border-color: #1b4f72;
+  }
+  .tab-btn.tab-all {
+    margin-left: auto;
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #3730a3;
+  }
+  .tab-btn.tab-all.active {
+    background: #3730a3;
+    color: #ffffff;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* KPI & Method Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #1b4f72;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #475569;
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 4px 0;
+  }
+  .kpi-sub {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .methods-title {
+    font-size: 19px;
+    color: #0f172a;
+    margin: 0 0 14px 0;
+  }
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .method-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .method-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1b4f72;
+    background: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .method-card h4 {
+    margin: 0 0 6px 0;
+    font-size: 16.5px;
+    color: #0f172a;
+  }
+  .method-card p {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #475569;
+    text-align: left;
+  }
+  .method-stat {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+
+  .method-question {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1b4f72;
+    margin: 0 0 8px 0;
+  }
+  .method-takeaway {
+    font-size: 13px;
+    color: #334155;
+    margin: 6px 0 10px 0;
+    line-height: 1.45;
+  }
+  .method-details {
+    margin-top: auto;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 8px;
+    font-size: 13px;
+    color: #475569;
+  }
+  .method-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1b4f72;
+    user-select: none;
+  }
+  .method-details summary:hover {
+    text-decoration: underline;
+  }
+  .method-details p {
+    margin: 6px 0 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  /* Content Typography */
   h2 {
-    font-size: 10.6pt;
-    color: #102a43;
-    border-bottom: 1.2px solid #bcccdc;
-    padding-bottom: 1.5px;
-    margin: 8.5px 0 4px 0;
-    page-break-after: avoid;
-    break-after: avoid;
+    font-size: 22px;
+    color: #0f172a;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 6px;
+    margin: 24px 0 14px 0;
   }
   h3 {
-    font-size: 9.2pt;
+    font-size: 17.5px;
     color: #1b4f72;
-    margin: 6px 0 2.5px 0;
-    page-break-after: avoid;
-    break-after: avoid;
+    margin: 20px 0 8px 0;
   }
-  p {
-    margin: 0 0 4.5px 0;
-    text-align: justify;
-  }
-  ul, ol {
-    margin: 2px 0 5px 16px;
-    padding: 0;
-  }
-  li {
-    margin-bottom: 2px;
-    text-align: justify;
+  p { margin: 0 0 12px 0; }
+  ul, ol { margin: 6px 0 14px 22px; padding: 0; }
+  li { margin-bottom: 6px; }
+
+  /* Tables */
+  .table-caption {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 18px 0 6px 0;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 4px 0 6.5px 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.5pt;
-    line-height: 1.2;
-    page-break-inside: avoid;
-    break-inside: avoid;
+    margin: 8px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.45;
   }
   th {
     background: #1b4f72;
     color: #ffffff;
     font-weight: 600;
     text-align: left;
-    padding: 3.2px 5px;
+    padding: 9px 12px;
     border: 1px solid #1b4f72;
   }
   th.num, td.num {
@@ -129,118 +295,72 @@
     font-variant-numeric: tabular-nums;
   }
   td {
-    padding: 2.6px 5px;
-    border-bottom: 1px solid #d9e2ec;
-    border-left: 1px solid #eef2f6;
-    border-right: 1px solid #eef2f6;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    border-left: 1px solid #f1f5f9;
+    border-right: 1px solid #f1f5f9;
     vertical-align: top;
   }
-  tr:nth-child(even) td {
-    background: #f8fafc;
-  }
+  tr:nth-child(even) td { background: #f8fafc; }
   tr.total-row td {
     font-weight: 700;
-    border-top: 1.2px solid #1b4f72;
-    border-bottom: 1.4px solid #1b4f72;
+    border-top: 2px solid #1b4f72;
+    border-bottom: 2px solid #1b4f72;
     background: #eef5fa;
   }
-  .table-caption {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.8pt;
-    font-weight: 700;
-    color: #102a43;
-    margin: 4px 0 1.5px 0;
-    page-break-after: avoid;
-    break-after: avoid;
-  }
+
+  /* Figures */
   .figure-block {
-    margin: 4.5px 0 6.5px 0;
-    text-align: center;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  .figure-block img {
-    max-width: 100%;
-    max-height: 67mm;
-    width: auto;
-    height: auto;
-    border: 1px solid #e1e8ed;
-    border-radius: 2px;
-  }
-  .figure-block img.tall-fig {
-    max-height: 82mm;
-  }
-  .figure-caption {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 7.45pt;
-    color: #334e68;
-    text-align: justify;
-    margin-top: 2px;
-    line-height: 1.22;
-  }
-  .callout {
-    background: #fffbeb;
-    border-left: 3px solid #d97706;
-    border-top: 1px solid #fde68a;
-    border-right: 1px solid #fde68a;
-    border-bottom: 1px solid #fde68a;
-    padding: 4.5px 7.5px;
-    margin: 4px 0 6px 0;
-    font-size: 8.1pt;
-    line-height: 1.26;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 3px 0 5px 0;
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  .mini-card {
-    background: #f8fafc;
-    border: 1px solid #d9e2ec;
-    border-radius: 3px;
-    padding: 4.5px 7px;
-    font-size: 8.05pt;
-    line-height: 1.25;
-  }
-  .mini-card h4 {
-    margin: 0 0 2px 0;
-    font-size: 8.3pt;
-    color: #1b4f72;
-  }
-  code {
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 7.7pt;
-    background: #f0f4f8;
-    padding: 0.5px 2.5px;
-    border-radius: 2px;
-  }
-  .formula {
-    font-family: "Cambria Math", "Georgia", serif;
+    margin: 18px 0 24px 0;
     text-align: center;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    padding: 3px 7px;
-    margin: 3px 0 5px 0;
-    font-size: 8.5pt;
+    border-radius: 10px;
+    padding: 14px;
   }
-  .ref-list {
-    font-size: 7.8pt;
-    line-height: 1.25;
-    padding-left: 15px;
+  .figure-block img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
   }
-  .ref-list li {
-    margin-bottom: 2.5px;
+  .figure-caption {
+    font-size: 13.5px;
+    color: #475569;
+    text-align: left;
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+
+  .callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0 18px 0;
+    font-size: 14.5px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+    margin: 12px 0 18px 0;
+  }
+
+  /* Print styles: expand all sections cleanly */
+  @media print {
+    body { background: #ffffff; padding: 0; font-size: 10pt; }
+    .page-shell { box-shadow: none; padding: 0; max-width: 100%; }
+    .tab-bar { display: none !important; }
+    .tab-panel { display: block !important; page-break-after: auto; }
   }
 </style>
 </head>
 <body>
-
-<!-- ==================== PAGE 1: TITLE, ABSTRACT & INTRODUCTION ==================== -->
+  <div class="page-shell">
+    <!-- ==================== PAGE 1: TITLE, ABSTRACT & INTRODUCTION ==================== -->
 <div class="title-banner">
   <div class="course-tag">KIE4033 Exploratory Data Analytics &bull; Assignment 1 &bull; Theme 1: SDG 2 (Zero Hunger)</div>
   <h1 class="report-title">Economic Prosperity and Food Insecurity: An Exploratory and Statistical Analysis Across Countries Worldwide</h1>
@@ -254,9 +374,112 @@
   <strong class="label">Executive Summary — </strong>
   Achieving United Nations Sustainable Development Goal 2 (<em>Zero Hunger</em>) requires empirical clarity on how national macroeconomic output relates to household food access. Using frozen World Bank World Development Indicators (WDI) archives (updated 2026-10-08), this study examines the cross-country association between purchasing-power-parity (PPP) GDP per capita in constant 2021 international dollars (<code>NY.GDP.PCAP.PP.KD</code>) and moderate or severe food insecurity prevalence (<code>SN.ITK.MSFI.ZS</code>). Auditing 266 WDI entities excludes 49 aggregate/unclassified entries and documents 87 incomplete candidate economies, yielding <em>n</em> = 130 complete sovereign countries aligning 2024-labelled food insecurity (verified to represent the 2023–2025 triennium) with 2023–2025 mean PPP GDP per capita. Exploratory analysis reveals severe right-skewness in raw GDP (skewness = 1.59; range $1,049–$134,813) and diminishing marginal reductions in food insecurity that linearize under a log<sub>10</sub> transformation. Spearman's rank correlation confirms a strong, statistically significant negative monotonic association (&rho; = &minus;0.7952; two-sided 19,999-permutation <em>p</em> = 0.00005; paired bootstrap 95% CI [&minus;0.8464, &minus;0.7205]), corroborated by heteroscedasticity-robust (HC3) log-linear regression (&beta;&#770;<sub>1</sub> = &minus;37.26 percentage points per tenfold GDP increase, <em>R</em><sup>2</sup> = 0.648) and Kruskal-Wallis testing across World Bank income tiers (<em>H</em>(3) = 74.76, <em>p</em> = 4.08 &times; 10<sup>&minus;16</sup>, &epsilon;<sup>2</sup> = 0.580; all six Holm-Bonferroni post-hoc comparisons <em>p</em> &lt; 0.05). Residual and influence diagnostics highlight resource-dependent or highly unequal economies with anomalously severe food insecurity (Angola, Nigeria, Sierra Leone, Botswana, Guyana) alongside food-resilient outperformers (Kyrgyz Republic, Indonesia, Mongolia, Mali), while confirming strong robustness across leave-one-out (&rho; &isin; [&minus;0.8092, &minus;0.7906]), Cook's distance filtering, and 2021–2024 reporting windows.
 </div>
+    <nav class="tab-bar" aria-label="Report sections">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Methods</button><button class="tab-btn" data-tab="sec-0">1. Introduction</button><button class="tab-btn" data-tab="sec-1">2. Data & Prep</button><button class="tab-btn" data-tab="sec-2">3. EDA</button><button class="tab-btn" data-tab="sec-3">4. Statistics & Sensitivity</button><button class="tab-btn" data-tab="sec-4">5. Discussion</button><button class="tab-btn" data-tab="sec-5">6. Conclusion & Refs</button><button class="tab-btn tab-all" data-tab="all">Show All Sections</button>
+    </nav>
+    <section id="overview" class="tab-panel active">
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Included Economies</div>
+    <div class="kpi-value">n = 130</div>
+    <div class="kpi-sub">From 217 candidates (266 raw rows)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Primary Spearman &rho;</div>
+    <div class="kpi-value">&minus;0.7952</div>
+    <div class="kpi-sub">Strong negative monotonic association</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Permutation Test</div>
+    <div class="kpi-value">p = 0.00005</div>
+    <div class="kpi-sub">19,999 resamples (resolution floor)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Bootstrap 95% CI</div>
+    <div class="kpi-value">[&minus;0.846, &minus;0.720]</div>
+    <div class="kpi-sub">3,000 paired-economy resamples</div>
+  </div>
+</div>
 
-<h2>1. Introduction</h2>
+<div class="methods-block">
+  <h3 class="methods-title">Statistical Techniques Implemented &amp; Completed</h3>
+  <div class="methods-grid">
 
+    <div class="method-card">
+      <div class="method-badge">Primary Test</div>
+      <h4>Spearman Rank Correlation (&rho;)</h4>
+      <div class="method-question">Q: Do economies with higher GDP per capita tend to have lower food insecurity?</div>
+      <div class="method-stat">&rho; = &minus;0.7952 (n = 130)</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Higher GDP per capita strongly goes with lower food insecurity across the 130 economies.</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>Spearman's &rho; converts both GDP and food insecurity into ranks (1 to 130) and measures whether their order moves together. Because it uses ranks, it does not assume a straight-line relationship or normal distributions, and extreme GDP values do not distort it. It shows monotonic association, not causation.</p>
+      </details>
+    </div>
+
+    <div class="method-card">
+      <div class="method-badge">Significance</div>
+      <h4>Two-Sided Permutation Test</h4>
+      <div class="method-question">Q: Could &rho; = &minus;0.7952 just be pure luck from these 130 numbers?</div>
+      <div class="method-stat">p = 0.00005 (19,999 shuffles)</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Out of 19,999 random shuffles, 0 produced a correlation this strong&mdash;the link is not a coincidence.</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>Even though each country's GDP and food insecurity belong together in reality, we test the skeptic's claim (&ldquo;no real relationship&rdquo;) by keeping food-insecurity ranks fixed and randomly shuffling GDP ranks 19,999 times (seed 4033). Adding 1 for the observed dataset gives p = (1 + 0) / 20,000 = 0.00005, the minimum attainable resolution floor (never exact zero).</p>
+      </details>
+    </div>
+
+    <div class="method-card">
+      <div class="method-badge">Uncertainty</div>
+      <h4>Paired-Economy Bootstrap CI</h4>
+      <div class="method-question">Q: How precise is our &minus;0.7952 correlation estimate?</div>
+      <div class="method-stat">95% CI: [&minus;0.8464, &minus;0.7205]</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Even accounting for sample variability, the true rank correlation stays strongly negative (between &minus;0.85 and &minus;0.72).</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>We resample 130 economies <strong>with replacement</strong> 3,000 times, keeping each country's (GDP, food insecurity) pair intact. Because each picked country is put back into the pool before the next pick, each resample has a slightly different mix (some countries appear 2&ndash;3 times, others are omitted), showing how much &rho; varies with sample composition. The 2.5th and 97.5th percentiles form the 95% CI (though this does not model regional dependence or FAO measurement uncertainty).</p>
+      </details>
+    </div>
+
+    <div class="method-card">
+      <div class="method-badge">Robustness</div>
+      <h4>Leave-One-Out (LOO) Influence</h4>
+      <div class="method-question">Q: Does a single outlier country drive the whole result?</div>
+      <div class="method-stat">&rho; range: [&minus;0.8092, &minus;0.7906]</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Dropping any single economy barely moves &rho; (largest shift is 0.0140 for Kyrgyz Republic), so no outlier drives the finding.</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>We drop one economy at a time (130 runs of n = 129) and recompute Spearman's &rho;. Because &rho; stays tightly bounded between &minus;0.8092 and &minus;0.7906, the global pattern is broad-based rather than an artifact of one or two extreme countries.</p>
+      </details>
+    </div>
+
+    <div class="method-card">
+      <div class="method-badge">Sensitivity</div>
+      <h4>Timing Alignment Check</h4>
+      <div class="method-question">Q: Does using 2023&ndash;2025 mean GDP vs. 2024 GDP change the answer?</div>
+      <div class="method-stat">&rho; = &minus;0.7960 (130) / &minus;0.8039 (133)</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Switching to single-year 2024 GDP gives virtually the same &rho;, so the result is not sensitive to the 3-year window choice.</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>The 2024 food-insecurity label is provisionally paired with 2023&ndash;2025 mean GDP (n = 130) to match FAO's 3-year smoothing convention. Testing single-year 2024 GDP on the same 130 economies (&rho; = &minus;0.7960) and all 133 available pairs (&rho; = &minus;0.8039) separates timing effects from sample-size changes.</p>
+      </details>
+    </div>
+
+    <div class="method-card">
+      <div class="method-badge">Context</div>
+      <h4>Log-GDP Pearson &amp; Regional &rho;</h4>
+      <div class="method-question">Q: Does the pattern hold on log-GDP and within individual regions?</div>
+      <div class="method-stat">Exploratory r = &minus;0.8050</div>
+      <div class="method-takeaway"><strong>What this tells us:</strong> Linear correlation on log<sub>10</sub>(GDP) is also strong (&minus;0.8050), while within-region &rho; values are weaker (e.g., &minus;0.33 in Sub-Saharan Africa).</div>
+      <details class="method-details">
+        <summary>How this works &amp; why it matters</summary>
+        <p>Pearson r on log<sub>10</sub>(GDP) is reported purely descriptively (no extra hypothesis test). Within-region Spearman &rho; values are weaker than the global &minus;0.7952, showing that part of the pooled global correlation reflects differences between regions as well as within them.</p>
+      </details>
+    </div>
+
+  </div>
+</div>
+</section><section id="sec-0" class="tab-panel"><h2>1. Introduction</h2>
 <h3>1.1 Problem Statement and Macroeconomic Context</h3>
 <p>
   Eliminating global hunger and ensuring year-round access to safe, nutritious, and sufficient food form the core mandate of Sustainable Development Goal 2 (<em>Zero Hunger</em>, Target 2.1). Food insecurity encompasses not only acute caloric deprivation, but also persistent uncertainty and compromises in dietary quality or quantity caused by insufficient household money or other entitlements (FAO et al., 2025; Sen, 1981). While national economic prosperity—commonly benchmarked via Gross Domestic Product (GDP) per capita—expands aggregate productive capacity, fiscal space, and import potential, national output per person is an aggregate accounting mean. It does not directly measure intra-national income inequality, domestic food-price inflation, social protection coverage, smallholder subsistence resilience, or conflict-induced market disruption.
@@ -317,9 +540,7 @@
   </div>
 </div>
 
-<!-- ==================== PAGE 2: DATA UNDERSTANDING & PREPARATION ==================== -->
-<h2>2. Data Understanding and Preparation</h2>
-
+<!-- ==================== PAGE 2: DATA UNDERSTANDING & PREPARATION ==================== --></section><section id="sec-1" class="tab-panel"><h2>2. Data Understanding and Preparation</h2>
 <h3>2.1 Archive Ingestion, Integrity Verification, and Geographical Filtering</h3>
 <p>
   Both raw WDI ZIP archives (<code>API_NY.GDP.PCAP.PP.KD_DS2_en_csv_v2_260391.zip</code> and <code>API_SN.ITK.MSFI.ZS_DS2_en_csv_v2_2046.zip</code>) contain three CSV files: the main indicator table, <code>Metadata_Country</code>, and <code>Metadata_Indicator</code>. Because WDI data CSVs prepend four provenance lines before the column header, ingestion uses <code>skiprows=4</code> and strips trailing unnamed comma columns. Programmatic assertions verify zero duplicate ISO-3 country codes, exact indicator code matching, and identical 266-code universes across both files before merging on <code>Country Code</code>.
@@ -375,9 +596,7 @@
   Contingency testing shows inclusion rates do not differ significantly across World Bank income groups (&chi;<sup>2</sup>(3) = 3.47, <em>p</em> = 0.3247; ranging from 52.0% [13/25] in Low income to 67.8% [40/59] in Upper-middle income), but <strong>do vary significantly across geographic regions</strong> (&chi;<sup>2</sup>(6) = 18.27, <em>p</em> = 0.0056; Figure 6A): Europe &amp; Central Asia (77.6%) and Sub-Saharan Africa (68.8%) have strong coverage, whereas South Asia (50.0%, 3/6; note WDI classifies Afghanistan and Pakistan under Middle East &amp; North Africa), East Asia &amp; Pacific (45.9%), and Middle East &amp; North Africa (39.1%) exhibit substantial missingness. Consequently, unweighted sample statistics represent cross-country patterns among reporting sovereign states rather than global population totals. Preliminary bivariate screening confirms strong negative correlations across all metrics: Spearman &rho; = &minus;0.7952, Kendall &tau;<sub><em>b</em></sub> = &minus;0.5921, raw linear Pearson <em>r</em> = &minus;0.6292, and log<sub>10</sub>-GDP Pearson <em>r</em> = &minus;0.8050.
 </p>
 
-<!-- ==================== PAGE 3-5: EXPLORATORY DATA ANALYSIS ==================== -->
-<h2>3. Exploratory Data Analysis (EDA)</h2>
-
+<!-- ==================== PAGE 3-5: EXPLORATORY DATA ANALYSIS ==================== --></section><section id="sec-2" class="tab-panel"><h2>3. Exploratory Data Analysis (EDA)</h2>
 <h3>3.1 Univariate Distributions, Skewness, and Normality Diagnostics (RQ1)</h3>
 <p>
   Table 3 reports parametric and non-parametric descriptive statistics for the 130 included economies, paired with marginal histograms, kernel density estimates (KDE), and normal Q–Q diagnostics in Figure 1. Raw 2023–2025 mean GDP per capita spans more than two orders of magnitude—a <strong>128.5-fold disparity</strong> from <strong>Burundi ($1,049 PPP)</strong>, <strong>Congo, Dem. Rep. ($1,601)</strong>, and <strong>Malawi ($1,636)</strong> to <strong>Ireland ($122,610)</strong>, <strong>Luxembourg ($128,648)</strong>, and <strong>Singapore ($134,813)</strong>. Because ultra-affluent financial and multinational hubs pull the arithmetic mean ($27,957) 53.3% above the median ($18,236), raw GDP displays pronounced positive skewness (1.59) and leptokurtosis (excess kurtosis = 3.11), decisively failing Shapiro-Wilk normality (<em>W</em> = 0.8405, <em>p</em> = 1.51 &times; 10<sup>&minus;10</sup>; Figure 1A, 1D). Applying a log<sub>10</sub> transformation compresses upper-tail leverage and yields a roughly symmetric distribution centered at mean 4.22 (median 4.26, IQR = 0.78 log units, skewness = &minus;0.39; Figure 1B), although mild platykurtic bimodality between developing and advanced economies still yields <em>W</em> = 0.9658 (<em>p</em> = 0.0023; Figure 1E).
@@ -522,9 +741,7 @@
   <div class="figure-caption"><strong>Figure 4.</strong> Horizontal boxplots overlaid with jittered country observations across (A) World Bank income classifications and (B) geographic regions sorted by median food insecurity. Dispersion compresses sharply in high-income and European economies.</div>
 </div>
 
-<!-- ==================== PAGES 6-8: STATISTICAL ANALYSIS, POST-HOC & SENSITIVITY ==================== -->
-<h2>4. Statistical Analysis, Country Departures, and Sensitivity Checks</h2>
-
+<!-- ==================== PAGES 6-8: STATISTICAL ANALYSIS, POST-HOC & SENSITIVITY ==================== --></section><section id="sec-3" class="tab-panel"><h2>4. Statistical Analysis, Country Departures, and Sensitivity Checks</h2>
 <h3>4.1 Evaluation of Statistical Assumptions and Justification of Test Selection</h3>
 <p>
   Rigorous hypothesis testing requires matching inferential procedures to verified distributional properties rather than defaulting blindly to parametric tests:
@@ -729,9 +946,7 @@
   <div class="figure-caption"><strong>Figure 6.</strong> (A) Candidate economy inclusion status across World Bank regions (&chi;<sup>2</sup>(6) = 18.27, <em>p</em> = 0.0056); (B) stability of Spearman &rho; and log<sub>10</sub> Pearson <em>r</em> across outlier exclusions, same-year GDP, and 2021–2024 historical windows.</div>
 </div>
 
-<!-- ==================== PAGES 9-10: DISCUSSION, CONCLUSION & REFERENCES ==================== -->
-<h2>5. Discussion</h2>
-
+<!-- ==================== PAGES 9-10: DISCUSSION, CONCLUSION & REFERENCES ==================== --></section><section id="sec-4" class="tab-panel"><h2>5. Discussion</h2>
 <h3>5.1 Synthesis of Exploratory and Statistical Findings</h3>
 <p>
   Integrating the EDA and inferential analyses yields a nuanced answer to how national prosperity relates to food access. Globally, national economic output per person is powerfully and negatively associated with moderate or severe food insecurity (&rho; = &minus;0.7952; Kruskal-Wallis &epsilon;<sup>2</sup> = 0.580 across income tiers). However, the relationship obeys <strong>strong diminishing marginal returns</strong> (Figure 2): gains in real output per capita across low- and lower-middle-income thresholds ($1,000 to $15,000 PPP) correspond to dramatic expansions in basic food access, whereas beyond ~$35,000–$40,000 PPP aggregate prosperity encounters a structural floor (typically 2%–12%) governed by domestic safety nets and relative poverty rather than national production capacity. Furthermore, comparing the global correlation (&rho; = &minus;0.795) with within-region correlations (&minus;0.332 in Sub-Saharan Africa to &minus;0.598 in East Asia &amp; Pacific; Table 4) shows that while between-region developmental divergence accounts for a substantial share of the pooled gradient, higher national output consistently accompanies lower food insecurity within every major world region.
@@ -751,9 +966,7 @@
 <h3>5.3 Methodological Limitations and Threats to Validity</h3>
 <div class="callout">
   <strong>Key Interpretive Guardrails:</strong> (1) <em>Non-causality:</em> Cross-sectional correlation cannot isolate causal effects of GDP from reverse causality (chronic malnutrition depressing labor productivity) or omitted confounders (governance, climate shocks, inequality). (2) <em>Non-random missingness &amp; equal weighting:</em> Excluding 87 candidate economies—including China, India, and conflict-torn South Sudan (88.8%) and Yemen (74.4%)—and weighting Luxembourg equally with Nigeria means sample averages describe cross-state variation, not global population prevalence (WDI's population-weighted <code>WLD</code> estimate is 27.99%). (3) <em>Survey &amp; modeling uncertainty:</em> Bootstrap and permutation intervals treat country FIES figures as exact, omitting sampling error, cross-cultural response differences, and conflict-zone survey exclusions (which may understate true deprivation in northern/central <strong>Mali</strong>, 20.6%). (4) <em>Spatial dependence:</em> Neighboring economies share trade, climate, and regional shocks, making strict cross-country exchangeability an approximation.
-</div>
-
-<h2>6. Conclusion</h2>
+</div></section><section id="sec-5" class="tab-panel"><h2>6. Conclusion</h2>
 <p>
   This study investigated the global cross-country relationship between PPP-adjusted GDP per capita and moderate or severe food insecurity across 130 sovereign economies in the 2023–2025 reporting window, directly answering all three research objectives:
 </p>
@@ -765,7 +978,6 @@
 <p>
   <strong>Practical Relevance for SDG 2:</strong> While sustained macroeconomic development is foundational for eradicating hunger in low-income nations, aggregate GDP growth alone is neither sufficient nor automatic. Achieving Zero Hunger requires pairing economic growth with equitable income distribution, resilient domestic food systems, inflation buffering, and targeted social protection.
 </p>
-
 <h2>7. References and Reproducibility</h2>
 <ol class="ref-list">
   <li>FAO, IFAD, UNICEF, WFP, &amp; WHO. (2025). <em>The State of Food Security and Nutrition in the World (SOFI): Statistical Annex and FIES Methodology</em>. Rome: Food and Agriculture Organization of the United Nations. <a href="https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS">https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS</a></li>
@@ -778,7 +990,27 @@
   <li>MacKinnon, J. G., &amp; White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. <em>Journal of Econometrics</em>, 29(3), 305–325.</li>
   <li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. <em>Journal of the American Statistical Association</em>, 63(324), 1379–1389.</li>
   <li>Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. <em>Nature Methods</em>, 17, 261–272. (Reproducible code, data &amp; manifest: <a href="https://github.com/B-Bong/Assignment1-DA">https://github.com/B-Bong/Assignment1-DA</a>; Python 3.11.9, SciPy 1.16.3, seed <code>4033</code>).</li>
-</ol>
+</ol></section>
+  </div>
 
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (target === 'all') {
+          panels.forEach(p => p.classList.add('active'));
+        } else {
+          panels.forEach(p => {
+            p.classList.toggle('active', p.id === target);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
