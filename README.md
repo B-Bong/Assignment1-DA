@@ -36,13 +36,13 @@ Assignment1-DA/
 └── outputs/
     ├── KIE4033_Asgn1_GroupA1.html           # Self-contained print-ready HTML report source
     ├── run_manifest.json                    # SHA-256 hashes, versions, random seeds & headline metrics
-    ├── figures/                             # Six 300-DPI publication-grade visualizations
-    │   ├── 01_distributions.png             # Marginal histograms, KDEs & Shapiro-Wilk Q-Q plots
-    │   ├── 02_gdp_food_scatter.png          # Linear vs. log10 GDP scatter, HC3 OLS & local smooth
-    │   ├── 03_country_ranking.png           # Top 15 highest & 15 lowest food-insecurity economies
-    │   ├── 04_regional_boxplots.png         # Stratification across Income Groups & World Regions
-    │   ├── 05_departures_and_influence.png  # Standardized residuals, departures & Cook's Distance
-    │   └── 06_missingness_and_timing.png    # Regional missingness audit & multi-period sensitivity
+    ├── figures/                             # Seven 300-DPI publication-grade visualizations
+    │   ├── 03_01_distributions.png             # Marginal histograms, KDEs & Shapiro-Wilk Q-Q plots
+    │   ├── 03_02_gdp_food_scatter.png          # Linear vs. log10 GDP scatter, HC3 OLS & local smooth
+    │   ├── 03_03_country_ranking.png           # Top 15 highest & 15 lowest food-insecurity economies
+    │   ├── 03_04_regional_boxplots.png         # Stratification across Income Groups & World Regions
+    │   ├── 04_01_departures_and_influence.png  # Standardized residuals, departures & Cook's Distance
+    │   └── 04_02_sensitivity_checks.png     # GDP timing and influence sensitivity
     └── tables/                              # 12 audit, summary, post-hoc & sensitivity CSV tables
         ├── geography_audit.csv
         ├── coverage_by_year.csv
@@ -66,7 +66,7 @@ Assignment1-DA/
    ```bash
    python -m pip install -r requirements.txt
    ```
-2. **Run the complete analysis pipeline** (rebuilds `data/processed/`, all 12 CSV tables, all 6 300-DPI figures, and `outputs/run_manifest.json`):
+2. **Run the complete analysis pipeline** (rebuilds `data/processed/`, all 12 CSV tables, all 7 300-DPI figures, and `outputs/run_manifest.json`):
    ```bash
    python analysis.py
    ```

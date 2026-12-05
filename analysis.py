@@ -618,7 +618,7 @@ def gaussian_smooth_curve(px: np.ndarray, py: np.ndarray, grid_x: np.ndarray, bw
     return out
 
 
-# --- Figure 1: Marginal Distributions & Q-Q Normality Diagnostics ---
+# --- Figure 3.1: Marginal Distributions & Q-Q Normality Diagnostics ---
 fig, axes = plt.subplots(2, 3, figsize=(13.2, 7.2))
 var_specs = [
     ('gdp_ppp_period_mean', 'GDP per Capita, PPP (2021 intl $)', '#1f6f8b', False),
@@ -669,15 +669,15 @@ for col_idx, (col, label, color, is_pct) in enumerate(var_specs):
     )
 
 fig.suptitle(
-    f'Figure 1. Marginal Distributions & Normality Checks (n = {n_obs} Sovereign Economies; 2024 Food Label / 2023-2025 Mean GDP)',
+    f'Figure 3.1. Marginal Distributions & Normality Checks (n = {n_obs} Sovereign Economies; 2024 Food Label / 2023-2025 Mean GDP)',
     fontsize=11.5, fontweight='bold', y=1.01
 )
 fig.tight_layout()
-fig.savefig(FIGURES / '01_distributions.png', bbox_inches='tight')
+fig.savefig(FIGURES / '03_01_distributions.png', bbox_inches='tight')
 plt.close(fig)
 
 
-# --- Figure 2: Bivariate Relationship (Raw Scale Convexity vs Log10 Scale with OLS + Kernel Smooth) ---
+# --- Figure 3.2: Bivariate Relationship (Raw Scale Convexity vs Log10 Scale with OLS + Kernel Smooth) ---
 fig, (ax_raw, ax_log) = plt.subplots(1, 2, figsize=(13.8, 5.8), gridspec_kw={'width_ratios': [1.0, 1.45]})
 
 for reg, frame in analysis.groupby('Region'):
@@ -766,11 +766,12 @@ ax_log.text(
 ax_log.legend(fontsize=7.4, loc='upper right', frameon=True, facecolor='white', framealpha=0.92)
 
 fig.tight_layout()
-fig.savefig(FIGURES / '02_gdp_food_scatter.png', bbox_inches='tight')
+fig.suptitle('Figure 3.2. GDP per Capita and Food Insecurity', fontsize=11.5, fontweight='bold', y=1.02)
+fig.savefig(FIGURES / '03_02_gdp_food_scatter.png', bbox_inches='tight')
 plt.close(fig)
 
 
-# --- Figure 3: Highest vs Lowest Food-Insecurity Economies Ranked with GDP & Income Group ---
+# --- Figure 3.3: Highest vs Lowest Food-Insecurity Economies Ranked with GDP & Income Group ---
 fig, (ax_hi, ax_lo) = plt.subplots(1, 2, figsize=(13.6, 6.2))
 top15 = analysis.nlargest(15, 'food_insecurity_pct').sort_values('food_insecurity_pct', ascending=True)
 bot15 = analysis.nsmallest(15, 'food_insecurity_pct').sort_values('food_insecurity_pct', ascending=False)
@@ -807,15 +808,15 @@ legend_handles = [
 ]
 fig.legend(handles=legend_handles, loc='upper center', ncol=4, fontsize=8.8, frameon=True, bbox_to_anchor=(0.5, 1.03))
 fig.suptitle(
-    'Figure 3. Cross-Country Extremes in Moderate/Severe Food Insecurity (Annotated with 2023-2025 Mean PPP GDP)',
+    'Figure 3.3. Cross-Country Extremes in Moderate/Severe Food Insecurity (Annotated with 2023-2025 Mean PPP GDP)',
     fontsize=11.5, fontweight='bold', y=1.08
 )
 fig.tight_layout()
-fig.savefig(FIGURES / '03_country_ranking.png', bbox_inches='tight')
+fig.savefig(FIGURES / '03_03_country_ranking.png', bbox_inches='tight')
 plt.close(fig)
 
 
-# --- Figure 4: Income-Group & Geographic Region Stratification ---
+# --- Figure 3.4: Income-Group & Geographic Region Stratification ---
 fig, (ax_inc, ax_reg) = plt.subplots(1, 2, figsize=(13.8, 5.8))
 jitter_rng = np.random.default_rng(SEED + 7)
 
@@ -883,15 +884,15 @@ ax_reg.annotate(
 )
 
 fig.suptitle(
-    'Figure 4. Structural Inequalities in Food Insecurity Across Income Tiers and World Regions (n = 130)',
+    'Figure 3.4. Structural Inequalities in Food Insecurity Across Income Tiers and World Regions (n = 130)',
     fontsize=11.5, fontweight='bold', y=1.02
 )
 fig.tight_layout()
-fig.savefig(FIGURES / '04_regional_boxplots.png', bbox_inches='tight')
+fig.savefig(FIGURES / '03_04_regional_boxplots.png', bbox_inches='tight')
 plt.close(fig)
 
 
-# --- Figure 5: Country Departures, Residuals & Influential Observation Diagnostics ---
+# --- Figure 4.1: Country Departures, Residuals & Influential Observation Diagnostics ---
 fig, (ax_res, ax_dep, ax_inf) = plt.subplots(1, 3, figsize=(14.4, 5.4))
 
 for g in INCOME_ORDER:
@@ -946,16 +947,16 @@ ax_inf.text(
 )
 
 fig.suptitle(
-    'Figure 5. Country Departures from Overall Trend and Sensitivity to Influential Observations',
+    'Figure 4.1. Country Departures from Overall Trend and Sensitivity to Influential Observations',
     fontsize=11.5, fontweight='bold', y=1.02
 )
 fig.tight_layout()
-fig.savefig(FIGURES / '05_departures_and_influence.png', bbox_inches='tight')
+fig.savefig(FIGURES / '04_01_departures_and_influence.png', bbox_inches='tight')
 plt.close(fig)
 
 
-# --- Figure 6: Regional Data Missingness Audit & Multi-Period Robustness ---
-fig, (ax_m, ax_t) = plt.subplots(1, 2, figsize=(13.8, 5.1))
+# --- Section 2.3: Regional coverage and missing data ---
+fig, ax_m = plt.subplots(figsize=(8.5, 5.1))
 
 reg_m_sorted = reg_missing.sort_values('inclusion_rate_pct', ascending=True)
 status_order = ['included', 'incomplete GDP reference period', 'missing food insecurity', 'missing both']
@@ -973,9 +974,16 @@ for idx_r, (r_name, row_m) in enumerate(reg_m_sorted.iterrows()):
 
 ax_m.set_xlim(0, 122)
 ax_m.set_xlabel('Share of Candidate Economies (%)')
-ax_m.set_title(f'A. Candidate Coverage by Region (Chi² p = {p_chi2_reg:.4f})')
+ax_m.set_title(f'Figure 2.1. Candidate Coverage by Region (Chi² p = {p_chi2_reg:.4f})')
 ax_m.legend(fontsize=7.3, loc='upper center', bbox_to_anchor=(0.48, -0.15), ncol=2, frameon=True, facecolor='white')
 
+fig.tight_layout()
+fig.savefig(FIGURES / '02_01_regional_coverage.png', bbox_inches='tight')
+plt.close(fig)
+
+
+# --- Section 4.4: Timing and influence sensitivity checks ---
+fig, ax_t = plt.subplots(figsize=(8.5, 5.1))
 t_plot = timing_df.iloc[::-1].reset_index(drop=True)
 short_labels = [
     '2021 Centered (2020-22, n=144)',
@@ -994,18 +1002,14 @@ ax_t.axvline(rho, color='#1f6f8b', ls='--', lw=1.1, alpha=0.6)
 ax_t.set_yticks(y_pos, short_labels)
 ax_t.set_xlim(-0.88, -0.70)
 ax_t.set_xlabel('Correlation Coefficient')
-ax_t.set_title('B. Robustness Across Windows, Alignment & Outliers')
+ax_t.set_title('Figure 4.2. Sensitivity to GDP Timing and Influential Economies')
 ax_t.grid(axis='x', alpha=0.25)
 ax_t.legend(fontsize=8.2, loc='lower right', frameon=True)
 for idx_t, r_t in t_plot.iterrows():
     ax_t.text(r_t['spearman_rho'] - 0.004, idx_t + 0.12, f"{r_t['spearman_rho']:.3f}", va='center', ha='right', fontsize=7.6, color='#1f6f8b')
 
-fig.suptitle(
-    'Figure 6. Missing-Data Audit Across Regions and Multi-Specification Sensitivity Analysis',
-    fontsize=11.5, fontweight='bold', y=1.02
-)
 fig.tight_layout()
-fig.savefig(FIGURES / '06_missingness_and_timing.png', bbox_inches='tight')
+fig.savefig(FIGURES / '04_02_sensitivity_checks.png', bbox_inches='tight')
 plt.close(fig)
 
 
@@ -1054,4 +1058,4 @@ manifest = {
     'matplotlib': matplotlib.__version__,
 }
 (ROOT / 'outputs/run_manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-print('\nSuccessfully generated all processed datasets, 12 audit/inference CSV tables, 6 300-DPI figures, and outputs/run_manifest.json.')
+print('\nSuccessfully generated all processed datasets, 12 audit/inference CSV tables, 7 300-DPI figures, and outputs/run_manifest.json.')
