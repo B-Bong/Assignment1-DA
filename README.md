@@ -4,6 +4,8 @@
 **Group A1:** Justin Lau Jun Wei (`23005120`) &bull; Bong Jiong Zhi (`23005094`)  
 **GitHub Repository:** https://github.com/B-Bong/Assignment1-DA
 
+**[View the interactive food security report](https://raw.githack.com/B-Bong/Assignment1-DA/main/outputs/KIE4033_Asgn1_GroupA1.html)**
+
 ---
 
 ## Project Overview
