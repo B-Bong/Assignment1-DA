@@ -27,7 +27,6 @@ Assignment1-DA/
 ├── analysis.py                              # End-to-end reproducible data, EDA & statistical pipeline
 ├── Food_Security_Analysis.ipynb             # Executed Jupyter Notebook with inline tables & figures
 ├── KIE4033_Asgn1_GroupA1.pdf                # Compiled 10-page submission report (Group A1)
-├── REPORT_GUIDE.md                          # Rubric mapping & pair review guide
 ├── requirements.txt                         # Python package dependencies
 ├── data/
 │   ├── raw/                                 # Frozen World Bank WDI ZIP archives (updated 2026-10-08)
