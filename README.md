@@ -6,9 +6,9 @@ Department of Electrical Engineering, Universiti Malaya
 
 Group A1 · Bong Jiong Zhi (23005094/1) and Justin Lau Jun Wei (23005120/1)
 
-**[Read the submission report (PDF)](outputs/KIE4033_Asgn1_GroupA1.pdf)** · [Open the interactive report](https://raw.githack.com/B-Bong/Assignment1-DA/main/outputs/KIE4033_Asgn1_GroupA1.html)
+**[Read the submission report (PDF)](KIE4033_Asgn1_GroupA1.pdf)** · [Open the interactive report](https://raw.githack.com/B-Bong/Assignment1-DA/main/KIE4033_Asgn1_GroupA1.html)
 
-The [HTML file](outputs/KIE4033_Asgn1_GroupA1.html) can also be downloaded and opened locally. Its Methods Overview links each statistical technique to the relevant section of the report.
+The [HTML file](KIE4033_Asgn1_GroupA1.html) can also be downloaded and opened locally. Its Methods Overview links each statistical technique to the relevant section of the report.
 
 ## Study and findings
 
